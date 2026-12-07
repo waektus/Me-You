@@ -1,0 +1,149 @@
+:root {
+  /* Clean Light Minimal Palette — Inspired by Original Me & You */
+  --bg: #f7f8fb;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f1f3f7;
+  --bg-hover: #ebEEF4;
+  --bg-glass: rgba(247, 248, 251, 0.86);
+
+  --ink: #23252a;
+  --ink-secondary: #5c616c;
+  --ink-muted: #848a96;
+  --ink-inverse: #ffffff;
+
+  --line: #e7e9ef;
+  --line-strong: #d3d7e0;
+  --line-subtle: #eff1f5;
+
+  --accent: #3478f6;
+  --accent-hover: #2565df;
+  --accent-soft: #eaf1ff;
+  --star: #f3b51b;
+  --star-soft: #fff7e0;
+  --green: #2f9e69;
+  --green-soft: #e9f6ef;
+
+  /* Typography — Original Noto Sans Thai */
+  --font-display: 'Noto Sans Thai', Arial, sans-serif;
+  --font-sans: 'Noto Sans Thai', Arial, sans-serif;
+  --font-mono: 'Noto Sans Thai', Arial, sans-serif;
+
+  /* Layout */
+  --wrap: 1080px;
+  --pad-x: clamp(16px, 3.5vw, 32px);
+  --nav-h: 68px;
+
+  /* Friendly Soft Radii */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 10px rgba(24, 34, 56, 0.04);
+  --shadow-md: 0 10px 28px rgba(24, 34, 56, 0.07);
+  --shadow-lg: 0 20px 50px rgba(24, 34, 56, 0.14);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 170ms;
+  --dur-med: 280ms;
+  --dur-slow: 480ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(52, 120, 246, 0.32);
+  outline-offset: 2px;
+}
+
+[id] {
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--ink-inverse);
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

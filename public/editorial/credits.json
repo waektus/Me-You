@@ -1,0 +1,77 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f27787535-960.jpg",
+   "files": [
+    "photo-f27787535-500.jpg",
+    "photo-f27787535-960.jpg"
+   ],
+   "id": "f27787535",
+   "alt": "Starry Night at La Silla",
+   "by": "ESO/H. Dahle",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Starry_Night_at_La_Silla.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f179476860-500.jpg",
+   "files": [
+    "photo-f179476860-500.jpg"
+   ],
+   "id": "f179476860",
+   "alt": "Modernist Office Block near Casa da Música, Porto, Portugal (54830654159)",
+   "by": "Dale Cruse - 10M views from San Francisco, CA, USA",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Modernist_Office_Block_near_Casa_da_M%C3%BAsica,_Porto,_Portugal_(54830654159).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f82106698.jpg",
+   "files": [
+    "photo-f82106698-500.jpg",
+    "photo-f82106698-960.jpg",
+    "photo-f82106698.jpg"
+   ],
+   "id": "f82106698",
+   "alt": "Das Vinyl dreht sich",
+   "by": "Sulamith Sallmann",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Das_Vinyl_dreht_sich.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f61759044.jpg",
+   "files": [
+    "photo-f61759044-500.jpg",
+    "photo-f61759044-960.jpg",
+    "photo-f61759044.jpg"
+   ],
+   "id": "f61759044",
+   "alt": "Monochrome coastal rocks (Unsplash)",
+   "by": "David Marcu davidmarcu",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Monochrome_coastal_rocks_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f58835056.jpg",
+   "files": [
+    "photo-f58835056-500.jpg",
+    "photo-f58835056-960.jpg",
+    "photo-f58835056.jpg"
+   ],
+   "id": "f58835056",
+   "alt": "Monochrome pinecones (Unsplash)",
+   "by": "Sonja Langford sonjalangford",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Monochrome_pinecones_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
