@@ -296,6 +296,7 @@ export function QuestsChapter({
                             src={getPhotoUrl(quest.senderPhotoUrl)}
                             alt={`ภาพจาก ${getUserName(quest.senderId)}`}
                             loading="lazy"
+                            decoding="async"
                           />
                         ) : (
                           <div className="ed-photo-placeholder">
@@ -310,6 +311,7 @@ export function QuestsChapter({
                             src={getPhotoUrl(quest.receiverPhotoUrl)}
                             alt={`ภาพจาก ${getUserName(quest.receiverId)}`}
                             loading="lazy"
+                            decoding="async"
                           />
                         ) : (
                           <div className="ed-photo-placeholder">

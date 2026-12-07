@@ -173,7 +173,7 @@ export function ArchiveChapter({
                                       <img
                                         src={getPhotoUrl(found.url)}
                                         alt={`${quest.title} — ${getUserName(uid)}`}
-                                        loading="lazy"
+                                        loading="lazy" decoding="async"
                                       />
                                     </a>
                                   ) : (
@@ -197,7 +197,7 @@ export function ArchiveChapter({
                               <img
                                 src={getPhotoUrl(photos[0].url)}
                                 alt={quest.title}
-                                loading="lazy"
+                                loading="lazy" decoding="async"
                               />
                             </a>
                           </div>

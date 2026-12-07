@@ -63,6 +63,7 @@ export function AtelierChapter({
                   src={getPhotoUrl(art.imageUrl)}
                   alt={art.title}
                   loading="lazy"
+                  decoding="async"
                 />
               </a>
 

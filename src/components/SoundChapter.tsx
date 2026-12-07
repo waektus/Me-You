@@ -70,6 +70,7 @@ export function SoundChapter({
                       src={cover}
                       alt={`${song.title} — ${song.artist}`}
                       loading="lazy"
+                      decoding="async"
                       onError={(event) => {
                         const img = event.currentTarget
                         if (song.coverUrl && img.src !== song.coverUrl) {
