@@ -136,3 +136,60 @@ export function getYouTubeCoverFromUrl(url: string): string | null {
 export function getSongCover(song: Song): string | null {
   return getYouTubeCoverFromUrl(song.url) || song.coverUrl || null
 }
+
+/**
+ * Convert an uploaded image File to WebP in the browser before uploading.
+ * Preserves GIF animations and falls back to the original file if decoding fails.
+ */
+export async function convertImageToWebP(
+  file: File,
+  maxDimension = 1920,
+  quality = 0.85,
+): Promise<File> {
+  if (!file.type.startsWith('image/') || file.type === 'image/gif') {
+    return file
+  }
+
+  try {
+    const objectUrl = URL.createObjectURL(file)
+    try {
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const image = new Image()
+        image.onload = () => resolve(image)
+        image.onerror = () => reject(new Error('decode failed'))
+        image.src = objectUrl
+      })
+
+      const { naturalWidth: origW, naturalHeight: origH } = img
+      if (!origW || !origH) return file
+
+      const scale = Math.min(1, maxDimension / Math.max(origW, origH))
+      const width = Math.max(1, Math.round(origW * scale))
+      const height = Math.max(1, Math.round(origH * scale))
+
+      const canvas = document.createElement('canvas')
+      canvas.width = width
+      canvas.height = height
+      const ctx = canvas.getContext('2d')
+      if (!ctx) return file
+
+      ctx.drawImage(img, 0, 0, width, height)
+
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob((result) => resolve(result), 'image/webp', quality),
+      )
+
+      if (!blob || blob.type !== 'image/webp') return file
+
+      const baseName = file.name.replace(/\.[^/.]+$/, '') || 'image'
+      return new File([blob], `${baseName}.webp`, {
+        type: 'image/webp',
+        lastModified: Date.now(),
+      })
+    } finally {
+      URL.revokeObjectURL(objectUrl)
+    }
+  } catch {
+    return file
+  }
+}

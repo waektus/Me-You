@@ -337,7 +337,7 @@
   background-color: #1f2430;
   background-image:
     linear-gradient(125deg, rgba(22, 26, 36, 0.78) 0%, rgba(35, 42, 58, 0.52) 100%),
-    url('/1.png');
+    url('/1.webp');
   background-size: cover;
   background-position: center;
   box-shadow: var(--shadow-md);

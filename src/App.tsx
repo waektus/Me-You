@@ -26,6 +26,7 @@ import {
 } from './data/demoData'
 import {
   API,
+  convertImageToWebP,
   getTomorrowDateString,
   REWARD_COST,
   urlBase64ToUint8Array,
@@ -720,8 +721,9 @@ export default function App() {
     }
 
     try {
+      const webpFile = await convertImageToWebP(photoFile)
       const formData = new FormData()
-      formData.append('photo', photoFile)
+      formData.append('photo', webpFile)
       if (photoReason.trim()) formData.append('photoReason', photoReason.trim())
 
       const endpoint =
@@ -786,13 +788,14 @@ export default function App() {
     }
 
     try {
+      const webpFile = await convertImageToWebP(artFile)
       const formData = new FormData()
       formData.append('title', artTitle.trim())
       if (artDescription.trim()) {
         formData.append('description', artDescription.trim())
       }
       formData.append('userId', String(currentUser.id))
-      formData.append('image', artFile)
+      formData.append('image', webpFile)
 
       const res = await fetch(`${API}/artworks`, {
         method: 'POST',
@@ -827,7 +830,7 @@ export default function App() {
         title: songTitle.trim(),
         artist: songArtist.trim(),
         url: songUrl.trim(),
-        coverUrl: songCoverPreview || '/editorial/photo-f82106698-960.jpg',
+        coverUrl: songCoverPreview || '/editorial/photo-f82106698-960.webp',
         message: songMessage.trim() || null,
         userId: currentUser.id,
         createdAt: new Date().toISOString(),
@@ -1051,41 +1054,7 @@ export default function App() {
       <footer className="ed-footer">
         <div className="ed-wrap ed-footer-inner">
           <span>Me &amp; You</span>
-          <span className="ed-footer-credits">
-            Stand-in editorial photography:{' '}
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Photo-nic.co.uk_nic_2017_(Unsplash).jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Nic Chiro
-            </a>{' '}
-            (CC0),{' '}
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Monochrome_coastal_rocks_(Unsplash).jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              David Marcu
-            </a>{' '}
-            (CC0),{' '}
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Starry_Night_at_La_Silla.jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              ESO/H. Dahle
-            </a>{' '}
-            (CC BY 4.0),{' '}
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Das_Vinyl_dreht_sich.jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Sulamith Sallmann
-            </a>{' '}
-            (CC BY-SA 4.0) via Wikimedia Commons
-          </span>
+          <span>เควสของเราสองคน ★</span>
         </div>
       </footer>
 
